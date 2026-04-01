@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Size Test</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .box {
+      font-size: 24px;
+      font-weight: bold;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="output">Waiting for size...</div>
+
+  <script>
+    const output = document.getElementById('output');
+
+    function renderSize() {
+      output.textContent =
+        'window.innerWidth: ' + window.innerWidth + 'px\n' +
+        'window.innerHeight: ' + window.innerHeight + 'px\n' +
+        'document.documentElement.clientWidth: ' + document.documentElement.clientWidth + 'px\n' +
+        'document.documentElement.clientHeight: ' + document.documentElement.clientHeight + 'px\n' +
+        'screen.width: ' + window.screen.width + 'px\n' +
+        'screen.height: ' + window.screen.height + 'px\n' +
+        'devicePixelRatio: ' + window.devicePixelRatio;
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      renderSize();
+    });
+
+    resizeObserver.observe(document.documentElement);
+    window.addEventListener('resize', renderSize);
+    window.addEventListener('orientationchange', renderSize);
+
+    renderSize();
+  </script>
+</body>
+</html>
